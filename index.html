@@ -1,0 +1,235 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生积分卡片系统</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <div class="header-left">
+                <h1>积分卡片系统 <span id="class-name-display"></span></h1>
+                <div class="class-switcher">
+                    <i class="fas fa-layer-group"></i> 
+                    <select id="active-class-select"></select>
+                </div>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-view="home"><i class="fas fa-home"></i> 首页</button>
+                <button class="nav-btn" data-view="ranking"><i class="fas fa-trophy"></i> 排行榜</button>
+                <button class="nav-btn" data-view="auction"><i class="fas fa-gift"></i> 奖励兑换墙</button>
+                <button class="nav-btn" data-view="caller"><i class="fas fa-user-check"></i> 随机点名</button>
+                <button class="nav-btn" data-view="log-view"><i class="fas fa-history"></i> 积分记录</button>
+                <button class="nav-btn" data-view="settings"><i class="fas fa-cog"></i> 设置</button>
+            </nav>
+        </header>
+
+        <div id="batch-controls" class="batch-controls-panel">
+            <div id="batch-info" class="batch-info">已选择 0 位学生</div>
+            <button id="select-all-btn" class="action-btn primary-btn"><i class="fas fa-check-double"></i> 全选/清空</button>
+            
+            <div class="batch-divider"></div>
+            
+            <div class="batch-op-section">
+                <div class="mode-switcher-mini">
+                    <button id="batch-mode-reward" class="active"><i class="fas fa-plus-circle"></i> 奖励</button>
+                    <button id="batch-mode-penalty"><i class="fas fa-minus-circle"></i> 惩罚</button>
+                </div>
+                <div id="batch-rules-container" class="rules-container-mini">
+                    </div>
+            </div>
+
+            <div class="batch-divider"></div>
+
+            <div class="batch-custom-op">
+                <input type="number" id="batch-points-value" min="1" placeholder="分值" style="width: 60px;">
+                <input type="text" id="batch-op-reason" placeholder="原因" style="flex-grow: 1;">
+                <button id="execute-batch-op" class="action-btn primary-btn"><i class="fas fa-bolt"></i> 批量操作</button>
+            </div>
+        </div>
+
+        <main>
+            <section id="view-home" class="view active-view">
+                <div id="student-grid" class="student-grid">
+                    </div>
+            </section>
+
+            <section id="view-ranking" class="view">
+                <div id="ranking-list" class="ranking-list">
+                    </div>
+            </section>
+
+            <section id="view-auction" class="view">
+                <div class="auction-content">
+                    <div class="auction-section reward-wall">
+                        <h2><i class="fas fa-trophy"></i> 奖励品兑换墙</h2>
+                        <div id="reward-cards-container" class="reward-cards-container">
+                            </div>
+                    </div>
+                    
+                    <div class="auction-section exchange-form-box">
+                        <h2><i class="fas fa-hand-holding-usd"></i> 兑换操作</h2>
+                        <div class="exchange-form">
+                            <select id="auction-student-select" required>
+                                <option value="">选择学生</option>
+                            </select>
+                            <select id="auction-reward-select" required>
+                                <option value="">选择奖励品</option>
+                            </select>
+                            <input type="number" id="auction-price" placeholder="兑换价格 (手动输入)" required> 
+                            <button id="execute-exchange" class="action-btn primary-btn"><i class="fas fa-check"></i> 确认兑换并扣分</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-caller" class="view">
+                <div class="caller-box">
+                    <h2>随机点名器</h2>
+                    <div id="calling-student-display" class="calling-student-display">
+                        <i class="fas fa-question-circle"></i><br>
+                        点击开始点名
+                    </div>
+                    <button id="start-call-btn" class="action-btn primary-btn"><i class="fas fa-sync-alt"></i> 随机点名</button>
+                </div>
+            </section>
+
+            <section id="view-log-view" class="view">
+                <h2><i class="fas fa-clipboard-list"></i> 完整积分记录</h2>
+                <div class="log-filters">
+                    <label>学生:</label>
+                    <select id="log-filter-student">
+                        <option value="all">所有学生</option>
+                        </select>
+                    <label>类型:</label>
+                    <select id="log-filter-type">
+                        <option value="all">所有类型</option>
+                        <option value="op">加分/扣分 (老师操作)</option>
+                        <option value="reward">兑换奖励 (扣分)</option>
+                    </select>
+                </div>
+                <div id="full-log-container" class="full-log-container">
+                    </div>
+            </section>
+
+            <section id="view-settings" class="view">
+                <h2><i class="fas fa-tools"></i> 系统设置与管理</h2>
+                <div class="settings-container">
+                    
+                    <div class="panel-section class-settings-box">
+                        <h4><i class="fas fa-school"></i> 班级管理</h4>
+                        <div class="class-setup-form">
+                            <input type="text" id="new-class-name" placeholder="新班级名称" required>
+                            <button id="add-class-btn" class="action-btn primary-btn"><i class="fas fa-plus-circle"></i> 添加新班级</button>
+                        </div>
+                        <h5 style="margin-top: 20px;">当前班级列表 (点击名称修改):</h5>
+                        <div id="current-class-list" class="current-items-list class-management-list">
+                            </div>
+                    </div>
+                    
+                    <div class="panel-section student-list-settings-box">
+                        <h4><i class="fas fa-user-friends"></i> 学生名单管理 (班级: 三年二班)</h4>
+                        
+                        <h5>添加新学生：</h5>
+                        <div class="student-setup-form">
+                            <input type="text" id="new-student-name" placeholder="新学生姓名" required>
+                            <button id="add-student-btn" class="action-btn primary-btn"><i class="fas fa-user-plus"></i> 添加学生</button>
+                        </div>
+                        <h5 style="margin-top: 20px;">当前学生列表 (点击姓名修改):</h5>
+                        <div id="current-student-list" class="current-items-list student-management-list">
+                            </div>
+                    </div>
+                    
+                    <div class="panel-section reward-settings-box">
+                        <h4><i class="fas fa-gift"></i> 奖励品设置</h4>
+                        
+                        <h5>添加新奖励品：</h5>
+                        <div class="reward-setup-form">
+                            <input type="text" id="new-reward-name" placeholder="奖励品名称" required>
+                            <input type="number" id="new-reward-price" min="1" placeholder="价格 (积分)" required>
+                            <button id="toggle-icon-picker-btn" class="action-btn secondary-btn">
+                                <span id="selected-icon-display"><i class="fas fa-question-circle"></i></span> 选择图标
+                            </button>
+                            <button id="add-new-reward-btn" class="action-btn primary-btn"><i class="fas fa-plus-circle"></i> 添加奖励</button>
+                        </div>
+
+                        <div id="icon-picker-area" class="icon-picker-area">
+                            </div>
+                        
+                        <h5 style="margin-top: 20px;">当前奖励品列表：</h5>
+                        <div id="current-rewards-list" class="current-items-list reward-management-list">
+                            </div>
+                    </div>
+                    
+                    <div class="panel-section rule-settings-box" style="margin-top: 30px;">
+                        <h4><i class="fas fa-list-alt"></i> 加分/扣分规则自定义</h4>
+                        
+                        <h5>添加新规则：</h5>
+                        <div class="rule-setup-form">
+                            <select id="new-rule-type">
+                                <option value="reward">奖励 (加分)</option>
+                                <option value="penalty">惩罚 (扣分)</option>
+                            </select>
+                            <input type="text" id="new-rule-name" placeholder="规则名称 (例如: 积极发言)" required>
+                            <input type="number" id="new-rule-points" min="1" placeholder="分值 (例如: 5)" required>
+                            <button id="add-new-rule-btn" class="action-btn primary-btn"><i class="fas fa-plus-circle"></i> 添加规则</button>
+                        </div>
+                        
+                        <h5 style="margin-top: 20px;">当前奖励规则列表：</h5>
+                        <div id="current-reward-rules-list" class="current-items-list rule-management-list">
+                            </div>
+                        
+                        <h5 style="margin-top: 20px;">当前惩罚规则列表：</h5>
+                        <div id="current-penalty-rules-list" class="current-items-list rule-management-list">
+                            </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <div id="points-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <div class="modal-header">
+                    <h2>操作学生: <span id="modal-student-name"></span></h2>
+                    <p>总积分: <span id="modal-total-points"></span> | 可用积分: <span id="modal-available-points"></span></p>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="mode-switcher">
+                        <button id="mode-reward" class="active"><i class="fas fa-plus-circle"></i> 加分 (奖励)</button>
+                        <button id="mode-penalty"><i class="fas fa-minus-circle"></i> 扣分 (惩罚)</button>
+                    </div>
+
+                    <div id="rules-container" class="rules-container">
+                        </div>
+
+                    <div class="divider"></div>
+
+                    <h3>或自定义操作</h3>
+                    <div class="custom-op-form">
+                        <input type="number" id="custom-points-value" placeholder="分值 (输入正数)" required>
+                        <input type="text" id="custom-op-reason" placeholder="操作原因" required>
+                        <button id="execute-custom-op" class="action-btn primary-btn"><i class="fas fa-bolt"></i> 确认操作</button>
+                    </div>
+                    
+                    <div class="divider"></div>
+
+                    <h3>历史记录 (近十条)</h3>
+                    <div id="modal-log-container" class="modal-log-container">
+                        </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

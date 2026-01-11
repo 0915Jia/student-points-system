@@ -1,0 +1,893 @@
+﻿/* --- 基础设置 --- */
+:root {
+    --color-primary: #007bff;
+    --color-secondary: #6c757d;
+    --color-success: #28a745;
+    --color-danger: #dc3545;
+    --color-warning: #ffc107;
+    --color-info: #17a2b8;
+    --color-light: #f8f9fa;
+    --color-dark: #343a40;
+    --color-background: #f4f6f9;
+    --color-panel-bg: #ffffff;
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-dark);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* --- 头部和导航栏 --- */
+header {
+    background-color: var(--color-panel-bg);
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    font-size: 1.8em;
+    color: var(--color-dark);
+    margin: 0;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.class-switcher {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+#active-class-select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background-color: var(--color-light);
+    cursor: pointer;
+}
+
+nav {
+    display: flex;
+    gap: 5px;
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-secondary);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+    background-color: var(--color-primary);
+    color: var(--color-light);
+}
+
+.nav-btn i {
+    margin-right: 5px;
+}
+
+/* --- 主要视图和切换 --- */
+main {
+    background-color: var(--color-panel-bg);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+}
+
+.view {
+    display: none;
+}
+
+.view.active-view {
+    display: block;
+}
+
+/* --- 1. 首页: 学生卡片网格 --- */
+.student-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.student-card {
+    position: relative;
+    padding: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+    color: var(--color-dark);
+    border: 3px solid transparent; /* V12 */
+}
+
+.student-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 卡片颜色主题 (V15) */
+.student-card.color-1 { background-color: #e0f7fa; } /* Light Cyan */
+.student-card.color-2 { background-color: #fffde7; } /* Light Yellow */
+.student-card.color-3 { background-color: #fce4ec; } /* Light Pink */
+.student-card.color-4 { background-color: #e8f5e9; } /* Light Green */
+.student-card.color-5 { background-color: #f3e5f5; } /* Light Purple */
+.student-card.color-6 { background-color: #ffe0b2; } /* Light Orange */
+.student-card.color-7 { background-color: #f0f4c3; } /* Light Lime */
+.student-card.color-8 { background-color: #bbdefb; } /* Light Blue */
+
+.student-card.selected-for-batch {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 10px var(--color-primary);
+}
+
+.student-name {
+    font-size: 1.4em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.points-display {
+    font-size: 0.9em;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.points-display i {
+    margin-right: 5px;
+}
+
+.available-points {
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/* V12: 批量选择框样式 */
+.batch-select-box {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.batch-selector {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+/* --- 批量操作面板 --- */
+.batch-controls-panel {
+    display: none; /* 默认隐藏 */
+    background-color: var(--color-dark);
+    color: var(--color-light);
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.batch-info {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.batch-divider {
+    width: 1px;
+    height: 30px;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.batch-op-section {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.rules-container-mini {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.rules-container-mini .rule-btn {
+    padding: 5px 10px;
+    font-size: 0.8em;
+}
+
+.batch-custom-op {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-grow: 1;
+    min-width: 300px;
+}
+
+.batch-custom-op input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+
+/* --- 2. 排行榜视图 --- */
+.ranking-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ranking-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-radius: 8px;
+    background-color: var(--color-light);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.ranking-rank {
+    font-size: 1.2em;
+    font-weight: bold;
+    width: 50px;
+    text-align: center;
+}
+
+.rank-1 { color: #ffd700; } /* Gold */
+.rank-2 { color: #c0c0c0; } /* Silver */
+.rank-3 { color: #cd7f32; } /* Bronze */
+
+.ranking-info {
+    flex-grow: 1;
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+.ranking-points {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+.ranking-points i {
+    color: #ffc107;
+}
+
+/* --- 3. 奖励兑换墙视图 --- */
+.auction-content {
+    display: flex;
+    gap: 30px;
+}
+
+.auction-section {
+    padding: 20px;
+    border-radius: 10px;
+    background-color: var(--color-light);
+    box-shadow: var(--card-shadow);
+}
+
+.reward-wall {
+    flex: 3;
+}
+
+.exchange-form-box {
+    flex: 1;
+    min-width: 300px;
+}
+
+.reward-cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.reward-card {
+    text-align: center;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: var(--color-panel-bg);
+    border: 1px solid #eee;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+.reward-card i {
+    font-size: 2em;
+    color: var(--color-warning);
+    margin-bottom: 5px;
+}
+
+.exchange-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.exchange-form select,
+.exchange-form input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+/* --- 4. 随机点名视图 --- */
+.caller-box {
+    text-align: center;
+    padding: 50px;
+    border: 2px dashed #ccc;
+    border-radius: 15px;
+    background-color: var(--color-light);
+}
+
+.calling-student-display {
+    font-size: 3em;
+    font-weight: bold;
+    margin: 30px 0;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: color 0.5s;
+}
+
+.calling-student-display i {
+    font-size: 1em;
+}
+
+/* --- 5. 积分记录视图 --- */
+.log-filters {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: var(--color-light);
+    border-radius: 8px;
+}
+
+.log-filters label {
+    font-weight: bold;
+}
+
+.log-filters select {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.full-log-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.log-entry {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    border-radius: 5px;
+    background-color: var(--color-panel-bg);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.log-points {
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+    min-width: 60px;
+    text-align: center;
+}
+
+.log-points.reward {
+    background-color: var(--color-success);
+    color: var(--color-light);
+}
+
+.log-points.penalty {
+    background-color: var(--color-danger);
+    color: var(--color-light);
+}
+
+.log-points.exchange {
+    background-color: var(--color-warning);
+    color: var(--color-dark);
+}
+
+/* --- 6. 设置视图 (V13/V14/V15/V16) --- */
+.settings-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.settings-container h4 {
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 10px;
+    margin-top: 0;
+    color: var(--color-primary);
+}
+.panel-section {
+    padding: 20px;
+    background-color: var(--color-light);
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* V15: 班级管理样式 */
+.class-setup-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.class-management-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.current-class-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: var(--color-panel-bg);
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+.class-info-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-grow: 1;
+}
+.class-name-input {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-weight: bold;
+    flex-grow: 1;
+}
+.class-actions {
+    display: flex;
+    gap: 5px;
+}
+
+/* V14: 学生管理样式 */
+.student-setup-form, .reward-setup-form, .rule-setup-form {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.student-setup-form input,
+.reward-setup-form input,
+.rule-setup-form input,
+.rule-setup-form select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+.student-setup-form input[type="text"],
+.reward-setup-form input[type="text"] {
+    flex-grow: 1;
+}
+
+.student-management-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.current-student-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: var(--color-panel-bg);
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+.student-info-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-grow: 1;
+}
+.student-name-input {
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+
+/* V13: 奖励品设置样式 */
+.icon-picker-area {
+    display: none; /* 默认隐藏 */
+    grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+    gap: 10px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: var(--color-panel-bg);
+    margin-top: -10px;
+    margin-bottom: 20px;
+}
+.icon-option {
+    text-align: center;
+    padding: 8px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.icon-option:hover {
+    background-color: #f0f0f0;
+}
+.icon-option.selected-icon {
+    border-color: var(--color-primary);
+    background-color: #e6f0ff;
+}
+.icon-option i {
+    font-size: 1.5em;
+    color: var(--color-dark);
+}
+#selected-icon-display i {
+    font-size: 1.2em;
+    margin-right: 5px;
+}
+
+.reward-management-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.current-reward-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    background-color: #e6ffec;
+    border: 1px solid var(--color-success);
+    border-radius: 20px;
+    font-size: 0.9em;
+}
+.current-reward-item .reward-icon {
+    margin-right: 8px;
+    color: var(--color-success);
+}
+
+/* V16新增: 规则管理样式 */
+.rule-setup-form {
+    /* 样式已在上面 통합 */
+}
+
+.current-rule-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.rule-management-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* 奖励规则的颜色 */
+.rule-item-reward {
+    background-color: #d4edda; /* Success Light */
+    border: 1px solid #c3e6cb;
+}
+/* 惩罚规则的颜色 */
+.rule-item-penalty {
+    background-color: #f8d7da; /* Danger Light */
+    border: 1px solid #f5c6cb;
+}
+
+.rule-points-display {
+    font-weight: bold;
+    margin-right: 10px;
+}
+.delete-rule-btn, .delete-reward-btn, .delete-student-btn, .delete-class-btn {
+    margin-left: 10px;
+    background: none;
+    border: none;
+    color: var(--color-danger);
+    cursor: pointer;
+    font-size: 1em;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background-color 0.1s;
+}
+.delete-rule-btn:hover, .delete-reward-btn:hover, .delete-student-btn:hover, .delete-class-btn:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+/* --- 通用按钮样式 --- */
+.action-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.primary-btn {
+    background-color: var(--color-primary);
+    color: var(--color-light);
+}
+
+.primary-btn:hover {
+    background-color: #0056b3;
+}
+
+.secondary-btn {
+    background-color: var(--color-secondary);
+    color: var(--color-light);
+}
+.secondary-btn:hover {
+    background-color: #5a6268;
+}
+
+.danger-btn {
+    background-color: var(--color-danger);
+    color: var(--color-light);
+}
+.danger-btn:hover {
+    background-color: #bd2130;
+}
+
+/* --- 积分操作模态框 --- */
+.modal {
+    display: none; /* 默认隐藏 */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: var(--color-panel-bg);
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    width: 80%;
+    max-width: 700px;
+}
+
+.modal-header {
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    color: var(--color-primary);
+}
+
+.close-btn {
+    color: var(--color-dark);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: var(--color-danger);
+}
+
+.mode-switcher {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.mode-switcher button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 2px solid #ccc;
+    background-color: var(--color-light);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mode-switcher button.active {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-light);
+}
+
+.mode-switcher button#mode-reward.active {
+    background-color: var(--color-success);
+    border-color: var(--color-success);
+}
+.mode-switcher button#mode-penalty.active {
+    background-color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+/* --- 模态框/批量操作规则 --- */
+.rules-container, .rules-container-mini {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    padding: 10px 0;
+}
+
+.rule-btn {
+    border: 2px solid;
+    padding: 12px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-weight: 500;
+    text-align: center;
+}
+
+.rule-btn.reward {
+    border-color: var(--color-success);
+    background-color: #d4edda;
+    color: var(--color-dark);
+}
+.rule-btn.penalty {
+    border-color: var(--color-danger);
+    background-color: #f8d7da;
+    color: var(--color-dark);
+}
+
+.rule-btn.reward:hover {
+    background-color: var(--color-success);
+    color: var(--color-light);
+}
+.rule-btn.penalty:hover {
+    background-color: var(--color-danger);
+    color: var(--color-light);
+}
+
+/* V16修改：分数字体加大 */
+.rule-points { 
+    font-weight: bold;
+    display: block;
+    margin-bottom: 3px;
+    font-size: 1.3em; 
+}
+
+.divider {
+    height: 1px;
+    background-color: #eee;
+    margin: 20px 0;
+}
+
+.custom-op-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.custom-op-form input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+#custom-points-value {
+    width: 80px;
+    text-align: center;
+}
+
+#custom-op-reason {
+    flex-grow: 1;
+}
+
+/* 模态框内的历史记录 */
+.modal-log-container {
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 10px;
+    background-color: var(--color-light);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.modal-log-container .log-entry {
+    padding: 5px 10px;
+    font-size: 0.9em;
+}
+
+
+/* 响应式调整 */
+@media (max-width: 1200px) {
+    .container {
+        padding: 0 10px;
+    }
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .auction-content {
+        flex-direction: column;
+    }
+    .settings-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .student-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+    .batch-controls-panel {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .batch-op-section, .batch-custom-op {
+        flex-wrap: wrap;
+    }
+    .batch-divider {
+        display: none;
+    }
+    .custom-op-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    #custom-points-value, #execute-custom-op {
+        width: 100%;
+    }
+    .modal-content {
+        width: 95%;
+        margin: 20px auto;
+    }
+}
